@@ -1,0 +1,346 @@
+prefix: "<dark_gray>[<gold>Metrion</gold>]</dark_gray> "
+
+join:
+  load-failed: "<red>Deine Spielerdaten konnten nicht geladen werden. Bitte versuche es gleich noch einmal."
+
+error:
+  player-only: "<prefix><red>Dieser Befehl kann nur von Spielern genutzt werden."
+  no-target: "<prefix><red>Kein passender Spieler gefunden."
+  not-loaded: "<prefix><red>Die Daten von <player> sind nicht geladen."
+  busy: "<prefix><red>Deine letzte Änderung wird noch gespeichert. Versuche es gleich noch einmal."
+  module-disabled: "<prefix><red>Diese Funktion ist gerade ausgeschaltet."
+
+help:
+  gui: "<gray>/metrion admin gui selftest <dark_gray>- <white>Menü-Selbsttest öffnen"
+  bottle: "<gray>/metrion admin bottle give <Spieler> [Anzahl] <dark_gray>- <white>Strength Bottles ausgeben"
+  header: "<prefix><gray>Befehle:"
+  status: "<gray>/metrion status <dark_gray>- <white>Zeigt deine Strength und Cooldowns"
+  strengh: "<gray>/strengh [Spieler] <dark_gray>- <white>Zeigt die Strength"
+  withdraw: "<gray>/strengh withdraw [Anzahl] <dark_gray>- <white>Strength in Strength-Flaschen umwandeln"
+  weapon: "<gray>/metrion weapon <list|select|unlock> <dark_gray>- <white>Waffen wählen und freischalten"
+  ultimate: "<gray>/metrion ultimate <dark_gray>- <white>Ultimate aktivieren"
+  menu: "<gray>/metrion gui <dark_gray>- <white>Waffenmenü öffnen"
+  lang: "<gray>/metrion lang <code|auto> <dark_gray>- <white>Sprache wählen"
+  module: "<gray>/metrion module <list|info|enable|disable> <dark_gray>- <white>Module verwalten"
+  admin: "<gray>/metrion admin strength <get|set|add> <dark_gray>- <white>Strength ändern"
+  reload: "<gray>/metrion reload <dark_gray>- <white>Sprachdateien und Spracheinstellungen neu laden"
+
+combat:
+  enter: "<prefix><red>Du bist jetzt im Kampf!"
+  leave: "<prefix><green>Du bist nicht mehr im Kampf."
+  teleport-blocked: "<prefix><red>Im Kampf kannst du dich nicht teleportieren (noch <time>)."
+
+strength:
+  self: "<prefix><gray>Deine Strength: <gold>+<value></gold> <dark_gray>(max. +<max>)"
+  other: "<prefix><gray>Strength von <white><player></white>: <gold>+<value></gold> <dark_gray>(max. +<max>)"
+
+status:
+  header: "<prefix><gray>Status von <white><player></white>"
+  weapon: "<gray>Waffe: <white><weapon>"
+  cooldowns-none: "<gray>Keine Cooldowns aktiv."
+  cooldown-entry: "<gray>- <white><id> <dark_gray>(<time>)"
+  combat-none: "<gray>Combat-Tag: <green>keiner"
+  combat-active: "<gray>Combat-Tag: <red>aktiv <dark_gray>(noch <time>) <gray>Gegner: <white><opponents> <gray>Zuletzt verletzt von: <white><last>"
+
+lang:
+  current: "<prefix><gray>Deine Sprache: <white><language></white>. Verfügbar: <white><available></white>"
+  changed: "<prefix><gray>Sprache auf <white><language></white> gestellt."
+  auto: "<prefix><gray>Die Sprache wird jetzt automatisch gewählt."
+  unknown: "<prefix><red>Unbekannte Sprache <language>. Verfügbar: <available>"
+
+module:
+  list-header: "<prefix><gray>Module:"
+  list-empty: "<gray>Es sind noch keine Module registriert."
+  list-entry: "<gray>- <white><id> <dark_gray>(<status>)"
+  status:
+    enabled: "<green>aktiv"
+    disabled: "<red>aus"
+    failed: "<dark_red>fehlgeschlagen"
+  info: "<prefix><gray>Modul <white><id></white>: <status> <dark_gray>| benötigt: <white><dependencies></white>"
+  info-failure: "<gray>Grund: <red><failure>"
+  none: "nichts"
+  enabled: "<prefix><green>Modul <id> aktiviert."
+  disabled: "<prefix><yellow>Modul <id> deaktiviert."
+  err:
+    unknown: "<prefix><red>Unbekanntes Modul <id>."
+    already: "<prefix><red>Modul <id> ist bereits in diesem Zustand."
+    missing-deps: "<prefix><red>Modul <id> braucht zuerst diese Module: <modules>"
+    has-dependents: "<prefix><red>Modul <id> wird noch benötigt von: <modules>"
+    failed: "<prefix><red>Modul <id> konnte nicht starten: <detail>"
+
+reload:
+  done: "<prefix><green>Sprachdateien und Spracheinstellungen neu geladen."
+  restart-required: "<prefix><yellow>Diese Einstellungen brauchen einen Serverneustart: <settings>"
+  failed: "<prefix><red>Neu laden fehlgeschlagen, die bisherigen Einstellungen bleiben aktiv: <error>"
+
+admin:
+  bottle-given: "<prefix><green><white><amount></white> Strength Bottle(s) an <white><player></white> gegeben."
+  bottle-unavailable: "<prefix><red>Strength Bottles sind nicht verfügbar (Modul items ist aus)."
+  strength-get: "<prefix><gray>Strength von <white><player></white>: <gold>+<value>"
+  strength-changed: "<prefix><gray>Strength von <white><player></white>: <gold>+<old></gold> -> <gold>+<new></gold>"
+  strength-unchanged: "<prefix><gray>Strength von <white><player></white> bleibt <gold>+<value></gold>."
+
+weapon:
+  none: "keine"
+  name:
+    sword: "Schwert"
+    axe: "Axt"
+    bow: "Bogen"
+    crossbow: "Armbrust"
+    trident: "Dreizack"
+    shield: "Schild"
+    mace: "Streitkolben"
+    spear: "Speer"
+    armor: "Rüstung"
+  kind:
+    passive: "Passive"
+    ultimate: "Ultimate"
+  state:
+    unlocked: "<green>freigeschaltet</green>"
+    locked: "<red>gesperrt</red>"
+  list-header: "<prefix><gray>Waffen (ausgewählt: <white><selected></white>):"
+  list-entry: "<gray>- <white><weapon> <dark_gray>[Passive: <passive><dark_gray>, Ultimate: <ultimate><dark_gray>]"
+  list-entry-selected: "<gray>- <gold><weapon></gold> <dark_gray>[Passive: <passive><dark_gray>, Ultimate: <ultimate><dark_gray>] <gold>(ausgewählt)"
+  unknown: "<prefix><red>Unbekannte Waffe <weapon>. Verfügbar: <available>"
+  unknown-ability: "<prefix><red>Unbekannte Fähigkeit <ability>. Nutze passive oder ultimate."
+  select:
+    done: "<prefix><green>Waffe ausgewählt: <white><weapon></white>"
+    err:
+      already: "<prefix><red><weapon> ist bereits ausgewählt. Das verbraucht keinen Wechsel."
+      not-unlocked: "<prefix><red>Du hast noch keine Fähigkeit von <weapon> freigeschaltet."
+      in-combat: "<prefix><red>Im Kampf kannst du die Waffe nicht wechseln."
+      limit: "<prefix><red>Du hast alle Waffenwechsel vorerst aufgebraucht. Nächster Wechsel möglich in <time>."
+      error: "<prefix><red>Die Waffe konnte nicht ausgewählt werden, weil das Speichern fehlgeschlagen ist. Es wurde nichts geändert."
+  unlock:
+    done: "<prefix><green>Die <white><ability></white> von <white><weapon></white> wurde freigeschaltet."
+    err:
+      already: "<prefix><red>Die <ability> von <weapon> ist bereits freigeschaltet."
+      missing: "<prefix><red>Für die <ability> von <weapon> brauchst du diese Items im Inventar: <white><materials></white>"
+      error: "<prefix><red>Die Fähigkeit konnte nicht freigeschaltet werden, weil das Speichern fehlgeschlagen ist. Es wurde nichts genommen."
+
+  sword:
+    ready: "<prefix><green>Schwert-Ultimate bereit. Aktiviere sie mit <white>/metrion ultimate</white> oder der Ultimate-Taste."
+
+  axe:
+    stunned: "<prefix><red>Du bist für <time> betäubt."
+
+  crossbow:
+    ready: "<prefix><green>Armbrust-Ultimate aufgeladen. Aktiviere sie mit <white>/metrion ultimate</white> oder der Ultimate-Taste."
+
+  mace:
+    blocked: "<prefix><red>Die Mace kann noch <time> nicht benutzt werden (Smash-Abklingzeit)."
+
+items:
+  bottle:
+    shift: "<prefix><red>Strength Bottles können nur einzeln hergestellt werden. Nicht mit Shift klicken."
+    max: "<prefix><red>Du hast die maximale Strength und kannst die Strength Bottle nicht trinken."
+    used: "<prefix><green>Du hast die Strength Bottle getrunken. Deine Strength ist jetzt <white><value></white>."
+    invalid: "<prefix><red>Das ist keine gültige Strength Bottle."
+    error: "<prefix><red>Die Strength Bottle konnte nicht benutzt werden, weil das Speichern fehlgeschlagen ist. Du hast sie zurückbekommen."
+
+withdraw:
+  done: "<prefix><green>Du hast <white><amount></white> Strength in Strength-Flaschen umgewandelt. Deine Strength ist jetzt <white><value></white>."
+  none: "<prefix><red>Du hast keine Strength, die du abheben könntest."
+  too-much: "<prefix><red>Du kannst höchstens <max> Strength abheben."
+  no-space: "<prefix><red>Nicht genug Inventarplatz. Du hast noch Platz für <free> Strength-Flaschen."
+  unavailable: "<prefix><red>Strength-Flaschen sind gerade nicht verfügbar (Modul items)."
+
+progression:
+  no-reward: "<prefix><gray><player> hatte keine Strength mehr, du bekommst für diesen Kill nichts."
+
+ultimate:
+  activated: "<prefix><green>Ultimate aktiviert: <white><weapon></white>"
+  err:
+    no-weapon: "<prefix><red>Du hast keine Waffe ausgewählt."
+    unavailable: "<prefix><red>Die Ultimate deiner Waffe ist gerade nicht verfügbar."
+    not-unlocked: "<prefix><red>Du hast die Ultimate deiner Waffe nicht freigeschaltet."
+    strength: "<prefix><red>Für deine Ultimate brauchst du mindestens +<required> Strength."
+    already-active: "<prefix><red>Deine Ultimate läuft bereits."
+    cooldown: "<prefix><red>Deine Ultimate hat noch <time> Cooldown."
+    condition: "<prefix><red>Die Aktivierungsbedingung deiner Ultimate ist nicht erfüllt."
+    cancelled: "<prefix><red>Die Aktivierung wurde abgebrochen."
+    error: "<prefix><red>Die Ultimate konnte nicht gestartet werden."
+
+gui:
+  unavailable: "<prefix><red>Die Menüs sind gerade ausgeschaltet (Modul gui)."
+  selftest:
+    title: "<gold><bold>GUI-Selbsttest</bold> <dark_gray>(Seite <page>)"
+    clicked: "<prefix><gray>Klick erkannt: <white><kind></white> auf Slot <white><slot></white>."
+    info:
+      name: "<gold>Menü-Selbsttest"
+      lore: "<gray>Diagnosemenü für Administratoren. Es hat keine Spielfunktion."
+    click:
+      name: "<yellow>Klick-Test"
+      lore: "<gray>Links-, Rechts- und Shift-Klicks werden im Chat gemeldet."
+    clock:
+      name: "<aqua>Serverzeit <white><time>"
+      lore: "<gray>Aktualisiert sich jede Sekunde."
+    denied:
+      name: "<red>Ton: abgelehnt"
+    success:
+      name: "<green>Ton: erfolgreich"
+    next:
+      name: "<yellow>Nächste Seite"
+      lore: "<gray>Öffnet Seite 2. Zurück führt hierher."
+    left-only:
+      name: "<yellow>Nur Linksklick"
+      lore: "<gray>Rechts- und Shift-Klicks dürfen nichts bewirken."
+    page2:
+      name: "<gold>Seite 2"
+      lore: "<gray>Zurück führt zu Seite 1."
+    back:
+      name: "<red>Zurück"
+    close:
+      name: "<red>Schließen"
+  common:
+    back: "<red>Zurück"
+    close: "<red>Schließen"
+  unavailable-data:
+    name: "<red>Daten nicht verfügbar"
+    lore: "<gray>Deine Daten sind noch nicht geladen oder das Waffensystem ist aus. Versuche es gleich noch einmal."
+  state:
+    locked:
+      label: "<dark_gray>Gesperrt"
+      desc: "<gray>Noch nicht freigeschaltet. Es fehlen Materialien."
+    unlockable:
+      label: "<green>Freischaltbar"
+      desc: "<gray>Alle Materialien sind in deinem Inventar. Klicke die Fähigkeit, um sie freizuschalten."
+    unlocked:
+      label: "<aqua>Freigeschaltet"
+      desc: "<gray>Freigeschaltet. Wähle die Waffe aus, um sie zu nutzen."
+    insufficient:
+      label: "<gold>Zu wenig Strength"
+      desc: "<gray>Freigeschaltet, aber deine Strength ist zu niedrig."
+    active:
+      label: "<green><bold>Aktiv"
+      desc: "<gray>Freigeschaltet, Waffe ausgewählt und einsatzbereit."
+  select:
+    title: "<dark_gray>Waffen"
+    weapon:
+      name: "<gold><weapon>"
+      selected: "<gold><bold><weapon>"
+    status:
+      selected: "<green>Ausgewählt"
+      available: "<gray>Kann ausgewählt werden"
+      locked: "<red>Schalte zuerst eine Fähigkeit frei"
+    abilities: "<gray>Fähigkeiten freigeschaltet: <white><count>/2"
+    passive: "<gray>Passive: <state>"
+    ultimate: "<gray>Ultimate: <state>"
+    hint:
+      open: "<yellow>Linksklick <gray>für Details"
+      select: "<yellow>Shift + Linksklick <gray>zum Auswählen"
+      limits: "<yellow>Linksklick <gray>für Details zu den Waffenwechseln"
+    strength:
+      name: "<gold>Deine Strength: +<value>"
+      max: "<gray>Maximum: +<max>"
+      need: "<gray>Passives brauchen +<passive>, Ultimates +<ultimate> zur Nutzung."
+    switches:
+      name: "<gold>Waffenwechsel"
+    timer:
+      wait: "<yellow>Nächster Wechsel in <time>"
+      free: "<green>Wechsel jetzt möglich"
+  detail:
+    title: "<dark_gray><weapon>"
+    weapon: "<gold><weapon>"
+    strength:
+      name: "<gold>Deine Strength: +<value>"
+      selected: "<gray>Ausgewählte Waffe: <white><weapon>"
+    select:
+      name: "<green><weapon> auswählen"
+      lore: "<gray>Linksklick, um diese Waffe auszuwählen."
+      done: "<green>Ausgewählt"
+      done-lore: "<gray>Das ist deine aktuelle Waffe."
+    hint:
+      unlock: "<yellow>Linksklick <gray>öffnet das Freischalt-Menü"
+  ability:
+    name: "<gold><weapon> <ability>"
+    state: "<gray>Zustand: <state>"
+    strength:
+      ok: "<gray>Strength nötig: <green>+<required> <dark_gray>(du hast +<strength>)"
+      low: "<gray>Strength nötig: <red>+<required> <dark_gray>(du hast +<strength>)"
+    module-off: "<red>Gerade ausgeschaltet."
+    duration: "<gray>Dauer: <white><time>"
+    cooldown: "<gray>Abklingzeit: <white><time>"
+    cooldown-running: "<yellow>Abklingzeit läuft: <white><time>"
+    materials: "<gray>Materialien zum Freischalten:"
+    desc:
+      sword:
+        passive: "Nach einer Trefferfolge gegen einen Spieler sind deine Angriffe kritische Treffer, bis du daneben schlägst."
+        ultimate: "Deine Angriffspause ist für begrenzte Zeit verkürzt und dein Schwert wird in die Nebenhand verdoppelt. Eine Trefferfolge macht es bereit."
+      axe:
+        passive: "Nach genug kritischen Treffern mit der Axt kannst du deinen Gegner kurz betäuben."
+        ultimate: "Kritische Treffer verursachen für begrenzte Zeit doppelten Schaden."
+      bow:
+        passive: "Jeder Pfeil trägt einen zufälligen Schwächungseffekt und durchdringt Schilde."
+        ultimate: "Nach einem Treffer tauschst du den Platz mit dem Ziel."
+      crossbow:
+        passive: "Geschosse durchdringen Schilde und können das Ziel anzünden."
+        ultimate: "Die Armbrust erhält für begrenzte Zeit Power V und Schnellladen V. Treffer gegen Spieler laden sie auf."
+      mace:
+        passive: "Die Abklingzeit des Streitkolbens ist verkürzt."
+        ultimate: "Du erhältst Windstoß II und der Streitkolben hat für begrenzte Zeit keine Abklingzeit."
+      shield:
+        passive: "Wenn ein Treffer dein Schild deaktiviert, erleidest du kurz weniger Schaden."
+        ultimate: "Du bist für begrenzte Zeit unverwundbar."
+      spear:
+        passive: "Der Speer greift so schnell an wie ein Schwert-Stich und verursacht Zusatzschaden."
+        ultimate: "Du erhältst für begrenzte Zeit einen Vorwärtsschub, ähnlich Sturmangriff III."
+      trident:
+        passive: "Der Dreizack verhält sich wie ein Schwert und kann Schilde deaktivieren."
+        ultimate: "Du rufst ein Gewitter: Kritische Treffer rufen Blitze, die auch Gegner in der Nähe treffen."
+      armor:
+        passive: "Getragene Diamantrüstung wird in Netheritrüstung umgewandelt."
+        ultimate: "Kein Rückstoß, kein Schaden durch Spieler, und Goldene Äpfel geben für begrenzte Zeit Absorption IV."
+  material:
+    ok: "<gray> - <green><amount>x <material>"
+    missing: "<gray> - <red><amount>x <material> <dark_gray>(du hast <held>)"
+  unlock:
+    title: "<dark_gray>Freischalten: <weapon> <ability>"
+    unknown-material: "<red>Dieses Material gibt es in dieser Serverversion nicht."
+    cell:
+      required: "<gray>Benötigt: <white><amount>"
+      ok: "<green>Vollständig <dark_gray>(du hast <held>)"
+      missing: "<red>Es fehlen <missing> <dark_gray>(du hast <held>)"
+    result:
+      name: "<light_purple>Ergebnis"
+    action:
+      ready: "<green><bold>Freischalten"
+      ready-lore: "<gray>Verbraucht die links gezeigten Materialien."
+      missing: "<red>Materialien fehlen"
+      missing-lore: "<gray>Sammle zuerst die fehlenden Materialien."
+      done: "<green>Bereits freigeschaltet"
+      done-lore: "<gray>Hier ist nichts mehr zu tun."
+    rule:
+      name: "<yellow>Gut zu wissen"
+      permanent: "<gray>Das Freischalten ist dauerhaft."
+      strength: "<gray>Zum Freischalten brauchst du keine Strength, zum Nutzen der Fähigkeit schon."
+  limits:
+    title: "<dark_gray>Waffenwechsel"
+    used: "<gray>Verbraucht: <white><used>/<max>"
+    window: "<gray>Gleitendes Zeitfenster: <white><time>"
+    reset: "<gray>Wieder ganz frei in: <white><time>"
+    more: "<gray>...und <white><count></white> weitere im Zeitfenster"
+    pane:
+      limited: "<red>Limit erreicht"
+      free: "<green>Wechsel verfügbar"
+    info:
+      limited: "<red><bold>Wechsel-Limit erreicht"
+      free: "<gold>Waffenwechsel"
+    entry:
+      name: "<yellow>Wechsel <number>"
+      used: "<gray>Vor <white><time></white> verwendet"
+      expires: "<gray>Zählt nicht mehr in <white><time>"
+    combat:
+      active: "<red>Combat-Tag: aktiv <dark_gray>(noch <white><time></white>)"
+      free: "<green>Combat-Tag: keiner"
+    next:
+      combat: "<red>Durch den Kampf gesperrt"
+      combat-lore: "<gray>Im Kampf kein Wechsel. Der Kampf endet in <white><time></white>."
+      wait: "<red>Nächster Wechsel in <time>"
+      wait-lore: "<gray>Dann zählt der älteste Wechsel nicht mehr."
+      free: "<green>Wechsel verfügbar"
+      free-lore: "<gray>Verbleibende Wechsel: <white><count>"
+    weapon:
+      none: "<gray>Keine Waffe ausgewählt"
+      name: "<gold>Ausgewählt: <weapon>"
+    refresh: "<yellow>Aktualisieren"

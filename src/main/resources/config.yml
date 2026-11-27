@@ -1,0 +1,332 @@
+# Metrion core configuration.
+# Language texts live in plugins/Metrion/lang/*.yml and can be edited there.
+
+language:
+  # Language used when a player has not chosen one and the client language is not available.
+  default: en
+  # Use the language of the game client when a matching language file exists.
+  auto-detect-client: true
+
+strength:
+  # Players start at "start" and can never leave the range min..max.
+  min: 0
+  start: 2
+  max: 5
+
+storage:
+  # SQLite file inside the plugin folder.
+  file: data.db
+  # Write a copy to plugins/Metrion/backups before changing the schema of an existing database.
+  backup-before-migration: true
+
+logging:
+  # Write plugins/Metrion/logs/latest.log and archive it daily as log-<date>.tar.gz.
+  plugin-log: true
+  # Archives to keep. 0 keeps all of them.
+  keep-archives: 14
+
+modules:
+  strength-damage:
+    # Extra damage per Strength level, added after armor and enchantments and not reduced by them.
+    # One entry per level from 0 to strength.max.
+    bonus-per-level: [0, 1, 2, 3, 4, 5]
+    # Which damage a player causes gets the bonus.
+    melee: true
+    projectile: true
+    other: true
+    # Melee bonus is multiplied by the attack strength (cooldown progress, 0 to 1). Projectiles always get the full bonus.
+    scale-melee-with-attack-strength: true
+
+  strength-progression:
+    # A player who dies with no Strength left has nothing to give: the killer gets neither a level nor a Strength Bottle.
+    # Requested by the project owner (2026-11-24, O-56). false restores the documented rule: every attributable kill
+    # gives the killer a level, or a Strength Bottle at the maximum.
+    kill-needs-victim-strength: true
+
+  unlock:
+    # Strength needed to USE an unlocked ability. Unlocking itself needs no Strength.
+    strength-required:
+      passive: 1
+      ultimate: 3
+    weapon-switch:
+      # At most "max" successful switches inside the rolling window. Switching to the weapon that is already
+      # selected, and refused switches, do not count. Stored, so reconnecting or restarting does not reset it.
+      max: 2
+      window-seconds: 600
+      # Whether choosing the very first weapon (none selected before) uses up one switch.
+      # Decided (O-22): the first selection is free, so the default is false.
+      count-first-selection: false
+    # Whether a weapon can be selected before any of its abilities is unlocked.
+    # Decided (O-23): a weapon can be selected once at least one of its abilities is unlocked, so the default is false.
+    select-without-unlock: false
+    # Whether modified items may be taken as unlock materials.
+    # Decided (O-24): only unchanged items count, so the default is false. "Modified" means an enchantment, a custom
+    # name, lore or stored plugin data; durability damage is allowed. Materials are taken from the main inventory and
+    # the hotbar, never from armor or off-hand slots.
+    accept-modified-items: false
+    # Materials consumed once per unlock (Bukkit material names). These are the proposed recipes of the
+    # documentation, not verified originals. A recipe lists at most 6 different materials (the unlock menu has
+    # room for 6); more is a configuration error.
+    recipes:
+      sword:
+        passive: { DIAMOND: 4, IRON_BLOCK: 1 }
+        ultimate: { NETHERITE_INGOT: 1, DIAMOND: 4 }
+      axe:
+        passive: { IRON_BLOCK: 4, STICK: 2 }
+        ultimate: { NETHERITE_INGOT: 1, IRON_BLOCK: 4 }
+      bow:
+        passive: { ARROW: 16, FEATHER: 4 }
+        ultimate: { PHANTOM_MEMBRANE: 1, DIAMOND: 4 }
+      crossbow:
+        passive: { REDSTONE_BLOCK: 4, IRON_INGOT: 4 }
+        ultimate: { NETHERITE_INGOT: 1, REDSTONE_BLOCK: 4 }
+      trident:
+        passive: { PRISMARINE_SHARD: 8, NAUTILUS_SHELL: 2 }
+        ultimate: { HEART_OF_THE_SEA: 1, PRISMARINE_CRYSTALS: 4 }
+      shield:
+        passive: { IRON_BLOCK: 4, DIAMOND: 1 }
+        ultimate: { NETHERITE_INGOT: 1, GOLD_INGOT: 4 }
+      mace:
+        passive: { BREEZE_ROD: 2, IRON_INGOT: 4 }
+        ultimate: { BREEZE_ROD: 4, DIAMOND: 4 }
+      spear:
+        passive: { DIAMOND: 4, STICK: 4 }
+        ultimate: { NETHERITE_INGOT: 1, BREEZE_ROD: 2 }
+      armor:
+        passive: { GOLD_BLOCK: 4, IRON_INGOT: 4 }
+        ultimate: { NETHERITE_SCRAP: 4, DIAMOND_CHESTPLATE: 1 }
+
+  combat:
+    # Combat tag (documentation combat.md). A player who damages another player, or is damaged by one (melee, projectiles,
+    # anything with a player as the cause), is tagged for tag-seconds; every hit restarts the time of both. While tagged,
+    # weapon switching (module unlock) and the teleports below are refused. Combat logging (a penalty for disconnecting)
+    # does not exist. The tag is kept in memory only and is forgotten when the server stops or the module is switched off.
+    # Decision O-01: 30 seconds (combat.md says 15, README and weapon_unlock_system say 30).
+    tag-seconds: 30
+    # A hit that a shield blocked completely (final damage 0) still tags. Assumption O-52, not decided by the documentation.
+    tag-blocked-hits: true
+    # A death ends the combat of the dead player and removes the dead player from the opponents of everybody else.
+    # Assumption O-53, not decided by the documentation.
+    end-on-death: true
+    notify:
+      # Texts: combat.enter and combat.leave in the language files.
+      enter: true
+      leave: true
+    teleport:
+      block: true
+      # Names of Bukkit's PlayerTeleportEvent.TeleportCause. Recommendation O-05: commands, plugins and unknown causes;
+      # ender pearls, chorus fruit and portals stay allowed. Players with metrion.combat.bypass are never blocked, and
+      # neither is the Bow Ultimate swap.
+      blocked-causes: [COMMAND, PLUGIN, UNKNOWN]
+
+  resource-pack:
+    # Sends resource packs to players when they join (and to everybody online when the module is switched on), so custom
+    # item looks such as the Strength Bottle show up without manual setup. OFF by default: host the zip first (HTTPS,
+    # a direct download link), fill in packs below, then switch it on with /metrion module enable resource-pack. The
+    # pack that belongs to Metrion is resourcepack/ in the project; you can list more packs (for example your own for the
+    # weapons). Packs are sent in one request in this order.
+    # sha1: of the zip file, 40 hex characters (Linux: sha1sum file.zip). Change the file and the sha1 changes: update it
+    # here, then players download the pack again.
+    # packs:
+    #   - url: "https://example.org/metrion-resourcepack.zip"
+    #     sha1: "0123456789abcdef0123456789abcdef01234567"
+    packs: []
+    # The client disconnects players who do not accept the packs.
+    required: true
+    # Ticks to wait after joining before the pack screen appears.
+    send-delay-ticks: 20
+    # Text on the accept screen (MiniMessage); empty for none.
+    prompt: "<gray>Metrion uses a resource pack for its custom items."
+
+  ability:
+    # Does an Ultimate that ends early still start its cooldown? After a normal end the cooldown always starts;
+    # an internal error never starts one. Decided (O-13): the ability ends at once and the cooldown starts at that
+    # moment for death, quit, shutdown, weapon-switch and strength-loss; switching the module off ends the ability
+    # without a cooldown.
+    cooldown-on-interrupt:
+      death: true
+      quit: true
+      shutdown: true
+      weapon-switch: true
+      strength-loss: true
+      module-disabled: false
+
+  weapon-mace:
+    # Smash cooldown (documentation 0.3 and Mace passive). Applies to every player holding a Mace: while it runs the
+    # Mace cannot attack at all (decision O-35). Death, logout and weapon switches do not reset it.
+    smash-cooldown-seconds: 180
+    # The Mace passive shortens the smash cooldown by this much (50 percent gives 1 minute 30). Fixed when the smash happens.
+    passive-cooldown-reduction-percent: 50
+    # Also show the vanilla item cooldown overlay on the Mace while the smash cooldown runs.
+    show-item-cooldown: true
+    ultimate:
+      duration-seconds: 30
+      cooldown-seconds: 120
+      # Wind Burst level given to the Mace in the main hand; a Mace that already has a higher level keeps it.
+      wind-burst-level: 2
+
+  weapon-shield:
+    # Passive: after the shield was disabled by a hit, incoming player-caused damage is reduced for a while (final damage,
+    # Strength bonus included). Ultimate: invulnerable to player-caused damage; environment and self damage still hurt.
+    passive:
+      reduction-percent: 25
+      duration-seconds: 5
+    ultimate:
+      duration-seconds: 15
+      cooldown-seconds: 180
+
+  weapon-sword:
+    passive:
+      # Hits against players in a row (any player) before attacks become critical hits; a miss ends it.
+      combo-hits: 3
+      # Factor for an attack made critical by the passive (vanilla critical hit is 1.5).
+      crit-multiplier: 1.5
+    ultimate:
+      # Hits within the time limit that make the Ultimate ready. The limit runs from the first hit; a miss resets the combo.
+      combo-hits: 5
+      combo-time-limit-seconds: 30
+      duration-seconds: 15
+      cooldown-seconds: 180
+      # Attack speed bonus while it runs; 100 halves the attack cooldown.
+      attack-speed-bonus-percent: 100
+
+  weapon-axe:
+    passive:
+      # Critical hits against players (counted in total, not in a row) that trigger the stun.
+      critical-hits: 5
+      stun-seconds: 1
+    ultimate:
+      duration-seconds: 15
+      cooldown-seconds: 300
+      # Factor on the final damage of a critical melee hit (after armor, Strength bonus included).
+      crit-damage-multiplier: 2.0
+
+  weapon-crossbow:
+    passive:
+      ignite-chance-percent: 30
+      # Not documented: how long the target burns. Vanilla flaming arrows burn for 5 seconds.
+      ignite-seconds: 5
+    ultimate:
+      # Hits against players that charge the Ultimate. They count during the cooldown, not during the Ultimate.
+      hits-needed: 15
+      duration-seconds: 30
+      cooldown-seconds: 180
+      power-level: 5
+      quick-charge-level: 5
+
+  weapon-bow:
+    passive:
+      # One random entry is applied per successful arrow hit. effect is the vanilla potion effect key.
+      debuffs:
+        - {effect: slowness, level: 1, duration-seconds: 2, enabled: true}
+        - {effect: weakness, level: 1, duration-seconds: 3, enabled: true}
+        - {effect: mining_fatigue, level: 1, duration-seconds: 2, enabled: true}
+        - {effect: hunger, level: 1, duration-seconds: 3, enabled: true}
+    ultimate:
+      # Shot attempts; every arrow shot uses one. The cooldown always starts when it ends.
+      attempts: 3
+      cooldown-seconds: 300
+      # When a target cannot be teleported there is no swap and the attempt is used up.
+      block-other-world: true
+      block-spectator: true
+      block-vehicle-or-passengers: true
+
+  weapon-trident:
+    passive:
+      # Total melee damage and attack speed while the Trident is held (diamond sword values; check them for your version).
+      attack-damage: 7.0
+      attack-speed: 1.6
+      # How long a shield hit by the Trident stays disabled (axe value; check it for your version).
+      shield-disable-seconds: 5
+    ultimate:
+      duration-seconds: 20
+      cooldown-seconds: 180
+      lightning-radius: 5.0
+      lightning-extra-damage-percent: 25
+      # Extra factor on critical melee damage during the Ultimate, Strength bonus included. Not confirmed, see docs/open-items.md O-36.
+      crit-damage-factor: 1.5
+
+  weapon-spear:
+    passive:
+      attack-speed: 1.6
+      # Added to the raw damage, so armor still reduces it.
+      extra-damage: 1.0
+    ultimate:
+      duration-seconds: 30
+      cooldown-seconds: 180
+      # Lunge III simulation. The documentation gives no values; tune them on the server (docs/open-items.md O-41).
+      lunge-strength: 1.2
+      lunge-range: 6.0
+      lunge-interval-ticks: 10
+
+  weapon-armor:
+    ultimate:
+      duration-seconds: 15
+      cooldown-seconds: 300
+      absorption-level: 4
+      # Duration of the absorption from a golden apple (vanilla: 2 minutes; check it for your version).
+      absorption-duration-seconds: 120
+
+  items:
+    # The Strength Bottle is the only Strength item. Drinking it gives +1 Strength (not at the maximum). A player gets one
+    # by giving up a level: /strengh withdraw [amount] (needs this module; a player with no Strength has nothing to give). It is recognised by a
+    # hidden marker, never by name, lore or material. See duplication-protection below for serial numbers.
+    bottle:
+      # The base item must be drinkable. Its normal drinking effect never happens.
+      material: HONEY_BOTTLE
+      name: "<red>Strength Bottle"
+      lore:
+        - "<gray>Drink it to gain 1 Strength."
+        - "<gray>Cannot be drunk at maximum Strength."
+      # The look of the bottle: a model from the resource pack (resourcepack/ in the project, see README). Players
+      # WITHOUT the pack see a missing-model cube instead of a bottle, so require the pack in server.properties
+      # (require-resource-pack=true) or set this to "" to keep the vanilla look of the material.
+      item-model: "metrion:strength_bottle"
+      # Protection against duplicated bottles (item duplication exploits would otherwise give unlimited Strength).
+      # true: everything handed out in one go (a withdrawal, a give, one craft, one kill drop) is a batch with one serial
+      # number and a size; the database lets the serial be drunk only as often as the batch had bottles. Bottles of one batch
+      # are identical and stack; bottles of different batches do not stack. Shift-click crafting is refused. false: all bottles
+      # are identical and stack with each other, but a duplicated bottle gives Strength.
+      duplication-protection: true
+    recipes:
+      # Shaped recipes. shape: up to 3 rows of up to 3 characters (a space is an empty slot); ingredients: character to material.
+      # Avoid Y and N as characters, YAML reads them as yes and no.
+      strength:
+        enabled: true
+        shape: ["CIC", "SES", "CIC"]
+        ingredients:
+          C: END_CRYSTAL
+          I: NETHERITE_INGOT
+          S: NETHER_STAR
+          E: ENCHANTED_GOLDEN_APPLE
+      golden-apple:
+        enabled: true
+        # Replaces the vanilla golden apple recipe while the module runs; the vanilla recipe returns when it is switched off.
+        replaces-vanilla: true
+        shape: [" G ", "GAG", " G "]
+        ingredients:
+          G: GOLD_INGOT
+          A: APPLE
+
+  mod-bridge:
+    # Key name sent to the client mod as a hint. The mod handles the key itself; the server cannot see key presses.
+    ultimate-key: G
+    # Minimum time between two Ultimate requests of one player; faster requests are dropped.
+    min-request-interval-ms: 250
+
+  gui:
+    # How often open menus that show running times are redrawn (in ticks, 20 = one second; 5 to 1200).
+    refresh-ticks: 20
+    # Minimum time between two accepted clicks of one player in a menu (0 = no limit). Guards against click spam.
+    click-delay-ms: 150
+    sounds:
+      enabled: true
+      # Sound keys; the namespace may be left out (minecraft: is assumed). Volume from 0 to 1.
+      click: minecraft:ui.button.click
+      denied: minecraft:entity.villager.no
+      success: minecraft:entity.experience_orb.pickup
+      volume: 0.6
+
+# Changes to strength.*, storage.* and logging.* need a server restart.
+# Changes to modules.* apply when the module is switched off and on again with /metrion module.
+# Changes to language.* and the files in lang/ are applied by /metrion reload.

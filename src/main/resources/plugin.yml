@@ -1,0 +1,41 @@
+name: Metrion
+version: '${version}'
+main: dev.kehlchen.metrion.Metrion
+api-version: '26.3'
+description: Strength based combat progression
+permissions:
+  metrion.use:
+    description: Use the basic Metrion commands
+    default: true
+  metrion.strength.other:
+    description: Look at the Strength of other players
+    default: true
+  metrion.withdraw:
+    description: Turn your own Strength into Strength Bottles
+    default: true
+  metrion.admin:
+    description: Administrate Metrion
+    default: op
+    children:
+      metrion.use: true
+      metrion.strength.other: true
+      metrion.withdraw: true
+      metrion.admin.module: true
+      metrion.admin.strength: true
+      metrion.admin.items: true
+      metrion.admin.gui: true
+  metrion.admin.module:
+    description: Enable and disable modules
+    default: op
+  metrion.admin.strength:
+    description: Read and change the Strength of players
+    default: op
+  metrion.admin.items:
+    description: Hand out Strength Bottles
+    default: op
+  metrion.admin.gui:
+    description: Open the menu self test
+    default: op
+  metrion.combat.bypass:
+    description: Teleport while combat-tagged
+    default: op
